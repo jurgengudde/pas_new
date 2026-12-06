@@ -1,0 +1,351 @@
+/*
+Theme Name: Podium aan Schouwen
+Theme URI: https://podiumaanschouwen.nl
+Author: Podium aan Schouwen
+Author URI: https://podiumaanschouwen.nl
+Description: Strak, clean en volledig aanpasbaar WordPress-sjabloon voor Podium aan Schouwen met concertagenda, LaPosta-nieuwsbrief en Wicket-ticketing.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: podium-aan-schouwen
+*/
+
+:root {
+    --pash-bg: #ffffff;
+    --pash-text: #1a1a1a;
+    --pash-accent: #c8102e;
+    --pash-muted: #6b6b6b;
+    --pash-border: #e6e6e6;
+    --pash-content-width: 1200px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--pash-bg);
+    color: var(--pash-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+a {
+    color: var(--pash-accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--pash-border);
+    padding: 18px 0;
+}
+
+.site-header .container,
+.site-footer .container,
+.site-main .container {
+    max-width: var(--pash-content-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.site-branding {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.site-logo img {
+    max-height: 56px;
+    width: auto;
+}
+
+.site-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+.site-title a {
+    color: var(--pash-text);
+}
+
+.site-description {
+    color: var(--pash-muted);
+    font-size: 0.9rem;
+    margin: 2px 0 0;
+}
+
+.main-navigation {
+    margin-top: 14px;
+}
+
+.main-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+}
+
+.main-navigation a {
+    color: var(--pash-text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 0;
+    display: inline-block;
+}
+
+.main-navigation a:hover,
+.main-navigation .current-menu-item > a {
+    color: var(--pash-accent);
+    text-decoration: none;
+}
+
+.site-main {
+    padding: 40px 0 64px;
+}
+
+.page-title,
+.entry-title {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.entry-title a {
+    color: var(--pash-text);
+}
+
+.entry-meta {
+    color: var(--pash-muted);
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+}
+
+.concert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.concert-card {
+    border: 1px solid var(--pash-border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.concert-card:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+.concert-card .concert-thumb {
+    aspect-ratio: 16 / 9;
+    background: #f3f3f3;
+    overflow: hidden;
+}
+
+.concert-card .concert-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.concert-card .concert-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.concert-date {
+    display: inline-block;
+    color: var(--pash-accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.concert-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+.concert-card h3 a {
+    color: var(--pash-text);
+}
+
+.concert-venue {
+    color: var(--pash-muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.concert-excerpt {
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.concert-actions {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.button,
+.wicket-button {
+    display: inline-block;
+    background: var(--pash-accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.button:hover,
+.wicket-button:hover {
+    text-decoration: none;
+    opacity: 0.9;
+    color: #fff;
+}
+
+.button.secondary {
+    background: transparent;
+    color: var(--pash-accent);
+    border: 1px solid var(--pash-accent);
+}
+
+.concert-detail .concert-meta {
+    border: 1px solid var(--pash-border);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px 24px;
+}
+
+.concert-meta dt {
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pash-muted);
+}
+
+.concert-meta dd {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+}
+
+.laposta-form {
+    border: 1px solid var(--pash-border);
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 520px;
+}
+
+.laposta-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.laposta-form input[type="email"],
+.laposta-form input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--pash-border);
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-bottom: 14px;
+}
+
+.laposta-message {
+    margin-top: 12px;
+    font-size: 0.95rem;
+}
+
+.laposta-message.success {
+    color: #1a7f37;
+}
+
+.laposta-message.error {
+    color: var(--pash-accent);
+}
+
+.pagination {
+    margin-top: 40px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.pagination .page-numbers {
+    border: 1px solid var(--pash-border);
+    border-radius: 4px;
+    padding: 6px 14px;
+    color: var(--pash-text);
+}
+
+.pagination .page-numbers.current {
+    background: var(--pash-accent);
+    border-color: var(--pash-accent);
+    color: #fff;
+}
+
+.site-footer {
+    border-top: 1px solid var(--pash-border);
+    padding: 32px 0;
+    color: var(--pash-muted);
+    font-size: 0.9rem;
+}
+
+.site-footer a {
+    color: var(--pash-text);
+}
+
+.widget-area {
+    margin-top: 48px;
+}
+
+@media (max-width: 640px) {
+    .page-title,
+    .entry-title {
+        font-size: 1.6rem;
+    }
+}
